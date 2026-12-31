@@ -90,8 +90,10 @@ main{padding:24px 0 60px}
 .pic{aspect-ratio:16/9;background:var(--brand2);display:flex;align-items:center;justify-content:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain;display:block}
 .pic small{position:absolute;right:8px;bottom:6px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:4px}
-.ph{flex-direction:column;gap:2px;color:#fff}
-.ph b{font-size:44px;font-weight:800;line-height:1}.ph span{font-size:14px;opacity:.9}
+.ph{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;color:#fff;padding:16px 18px;text-align:left}
+.ph .phm{font-size:12px;font-weight:700;opacity:.9;letter-spacing:.02em}
+.ph .pht{font-size:clamp(15px,1.6vw,19px);font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.ph .phs{font-size:11px;opacity:.75}
 .ph.us{background:#2f5aa8}.ph.jp{background:#c23a4b}.ph.cn{background:#b8471f}.ph.tw{background:#1e7f74}.ph.kr{background:#5B2A86}.ph.ig{background:#c13584}.ph.rd{background:#FF4500}
 .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .meta{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;color:var(--mute)}
@@ -247,7 +249,7 @@ function card(r){
   const u=safe(r.url);const td=meta&&meta.lastRun?meta.lastRun:today();
   const im=typeof r.img==='string'&&/^img\/[0-9a-f]{16,64}\.jpg$/.test(r.img)?r.img:'';
   return `<article class="card">
-${im?`<div class="pic"><img src="${esc(im)}" alt="${esc(r.title)}" loading="lazy">${r.imgCredit?`<small>이미지: ${esc(r.imgCredit)}</small>`:''}</div>`:`<div class="pic ph ${esc(r.country)}"><b>${esc(CODE[r.country]||'')}</b><span>${esc(r.cat||'')}</span></div>`}
+${im?`<div class="pic"><img src="${esc(im)}" alt="${esc(r.title)}" loading="lazy">${r.imgCredit?`<small>이미지: ${esc(r.imgCredit)}</small>`:''}</div>`:`<div class="pic ph ${esc(r.country)}"><span class="phm">${esc(CODE[r.country]||'')} · ${esc(r.source||'')}${r.cat?' · '+esc(r.cat):''}</span><span class="pht">${esc(r.title)}</span><span class="phs">원문에 대표 사진이 없는 기사입니다</span></div>`}
 <div class="body">
 <div class="meta"><span class="cc ${esc(r.country)}">${esc(CODE[r.country]||'')}</span><span>${esc(r.source)}</span><span>${r.pub?'게재 '+esc(md(r.pub)):'게재일 미확인'}</span>${r.cat?`<span class="cat">${esc(r.cat)}</span>`:''}${r.added===td?'<span class="new">NEW</span>':''}</div>
 <h3>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.title)}</a>`:esc(r.title)}</h3>
